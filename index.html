@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Document</title>
+  </head>
+  <body>
+    <form
+      style="
+        width: 300px;
+        margin: 100px auto;
+        padding: 20px;
+        background-color: #ffffff;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      "
+    >
+      <input
+        type="text"
+        id="studentt"
+        placeholder="enter name of student"
+        type="text"
+        style="
+          width: 100%;
+          padding: 10px;
+          margin-bottom: 12px;
+          border-radius: 6px;
+          border: 1px solid #ccc;
+          box-sizing: border-box;
+        "
+      />
+      <input
+        
+        id="age"
+        placeholder="enter age of student"
+        type="number"
+        style="
+          width: 100%;
+          padding: 10px;
+          margin-bottom: 12px;
+          border-radius: 6px;
+          border: 1px solid #ccc;
+          box-sizing: border-box;
+        "
+      />
+      <input
+        type="date"
+        id="birth"
+        placeholder="enter date of birth of student"
+     
+        style="
+          width: 100%;
+          padding: 10px;
+          margin-bottom: 12px;
+          border-radius: 6px;
+          border: 1px solid #ccc;
+          box-sizing: border-box;
+        "
+      />
+
+      <button
+        type="button"
+        onclick="add()"
+        style="
+          width: 100%;
+          padding: 10px;
+          background-color: #4a6cf7;
+          color: white;
+          border: none;
+          border-radius: 6px;
+          font-size: 15px;
+        "
+      >
+        add
+      </button>
+    </form>
+    <script>
+      function add() {
+        const birth = document.getElementById("birth").value;
+        const stu = document.getElementById("studentt").value;
+        const ag = document.getElementById("age").value;
+        if (stu === "" || ag === "" || birth === "") {
+          alert("write both");
+          return;
+        }
+        localStorage.setItem("name", stu);
+        localStorage.setItem("age", ag);
+         localStorage.setItem("birth", birth);
+        
+        window.location.href = "show.html";
+      }
+    </script>
+  </body>
+</html>
